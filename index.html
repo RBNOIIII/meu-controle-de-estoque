@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque e Lucros</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Controle de Estoque e Lucros</h1>
+
+        <section class="summary-cards">
+            <div class="card card-total">
+                <h3>Lucro Total</h3>
+                <p id="totalLucros">R$ 0,00</p>
+            </div>
+            <div class="card card-revenue">
+                <h3>Receita Total</h3>
+                <p id="totalReceita">R$ 0,00</p>
+            </div>
+            <div class="card card-cost">
+                <h3>Custo Total</h3>
+                <p id="totalCusto">R$ 0,00</p>
+            </div>
+        </section>
+
+        <section class="card input-section">
+            <div class="input-grid-container">
+                <div class="input-grid-column">
+                    <h2>Adicionar Estoque</h2>
+                    <div class="input-grid">
+                        <input type="text" id="addDescricao" placeholder="Descrição do Item" required>
+                        <input type="number" id="addQuantidade" placeholder="Qtd. Comprada" step="1" required>
+                        <input type="number" id="addPrecoCompra" placeholder="Preço de Compra (un.)" step="0.01" required>
+                    </div>
+                    <button id="adicionarEstoqueBtn">Adicionar ao Estoque</button>
+                </div>
+
+                <div class="input-grid-column">
+                    <h2>Registrar Venda</h2>
+                    <div class="input-grid">
+                        <select id="vendaItem" required>
+                            <option value="">Selecione um item...</option>
+                        </select>
+                        <input type="number" id="vendaQuantidade" placeholder="Qtd. Vendida" step="1" required>
+                        <input type="number" id="vendaPrecoVenda" placeholder="Preço de Venda (un.)" step="0.01" required>
+                    </div>
+                    <button id="registrarVendaBtn">Registrar Venda</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card table-section">
+            <h2>Estoque Atual</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Estoque</th>
+                        <th>Lucro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaItens">
+                </tbody>
+            </table>
+            <div class="table-actions">
+                <button id="limparTudo" class="secondary-btn">Limpar Tudo</button>
+                <button id="exportarDados" class="secondary-btn">Exportar Dados</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="modal-titulo"></h3>
+            <div class="modal-details" id="modal-details-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
